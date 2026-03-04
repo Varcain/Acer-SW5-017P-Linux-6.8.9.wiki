@@ -74,6 +74,22 @@ sensor:modalias:*
  ACCEL_MOUNT_MATRIX=0, 1, 0; 1, 0, 0; 0, 0, 1
 ```
 
-## Rear camera rotation
+## Rear camera rotation (pipewire + gnome camera app)
 ```
+cat ~/.config/wireplumber/wireplumber.conf.d/50-atomisp-rotation.conf
+monitor.v4l2.rules = [
+  {
+    matches = [
+      {
+        api.v4l2.cap.driver = "atomisp"
+      }
+    ]
+    actions = {
+      update-props = {
+        meta.videotransform.transform = "180"
+      }
+    }
+  }
+]
+
 ```
