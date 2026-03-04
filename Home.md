@@ -1,12 +1,12 @@
-Some general notes about running Linux (Arch btw) on this hardware:
+# **Some general notes about running Linux (Arch btw) on this hardware:**
 
-Working cmdline:
+## **Working cmdline:**
 snd-intel-dspcfg.dsp_driver=2 mitigations=off intel_pstate=active intel_idle.max_cstate=2
 
 **snd-intel-dspcfg.dsp_driver=2** - this disables SOF firmware, without this audio won't work properly
 **mitigations=off intel_pstate=active intel_idle.max_cstate=2** - some optimizations to squeeze some more CPU power out of this small thing
 
-Tablet mode auto switch:
+## **Tablet mode auto switch:**
 on Arch drivers fail to pick up tablet mode gpio from ACPI, here's a small dirty hack I am using to workaround:
 
 ```
@@ -15,6 +15,7 @@ ACTION=="add", SUBSYSTEM=="input", ENV{ID_VENDOR_ID}=="06cb", ENV{ID_MODEL_ID}==
 ACTION=="remove", SUBSYSTEM=="input", ENV{ID_VENDOR_ID}=="06cb", ENV{ID_MODEL_ID}=="73f6", RUN+="/usr/local/bin/usb_tablet_mode.sh disconnect"
 ```
 
+usb_tablet_mode.sh
 ```
 #!/bin/bash
 
@@ -64,9 +65,10 @@ fi
 ```
 This basically detects base USB keyboard connection/disconnection from head unit and toggles tablet mode with some debouncing (usb connection is often dropping with minor movements of the laptop).
 
-Touchscreen orientation matrix fix:
-'''
+
+## **Touchscreen orientation matrix fix:**
+```
 $ cat /etc/udev/hwdb.d/60-sensor.hwdb
 sensor:modalias:*
  ACCEL_MOUNT_MATRIX=0, 1, 0; 1, 0, 0; 0, 0, 1
-'''
+```
