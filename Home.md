@@ -73,3 +73,7 @@ $ cat /etc/udev/hwdb.d/60-sensor.hwdb
 sensor:modalias:*
  ACCEL_MOUNT_MATRIX=0, 1, 0; 1, 0, 0; 0, 0, 1
 ```
+
+## Rear camera rotation
+```
+```
