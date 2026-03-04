@@ -4,6 +4,7 @@
 snd-intel-dspcfg.dsp_driver=2 mitigations=off intel_pstate=active intel_idle.max_cstate=2
 
 **snd-intel-dspcfg.dsp_driver=2** - this disables SOF firmware, without this audio won't work properly
+
 **mitigations=off intel_pstate=active intel_idle.max_cstate=2** - some optimizations to squeeze some more CPU power out of this small thing
 
 ## **Tablet mode auto switch:**
