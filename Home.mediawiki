@@ -63,3 +63,10 @@ elif [ "$1" = "disconnect" ]; then
 fi
 ```
 This basically detects base USB keyboard connection/disconnection from head unit and toggles tablet mode with some debouncing (usb connection is often dropping with minor movements of the laptop).
+
+Touchscreen orientation matrix fix:
+'''
+$ cat /etc/udev/hwdb.d/60-sensor.hwdb
+sensor:modalias:*
+ ACCEL_MOUNT_MATRIX=0, 1, 0; 1, 0, 0; 0, 0, 1
+'''
